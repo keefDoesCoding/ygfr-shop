@@ -41,7 +41,7 @@ if (!process.env.ADMIN_PASSWORD) {
 
 const { handle } = await import("../lib/app.js");
 
-const TYPES = { ".css": "text/css", ".js": "text/javascript", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff": "font/woff", ".txt": "text/plain", ".ico": "image/x-icon" };
+const TYPES = { ".css": "text/css", ".js": "text/javascript", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".woff": "font/woff", ".woff2": "font/woff2", ".txt": "text/plain", ".ico": "image/x-icon" };
 const PUBLIC = path.resolve("public");
 
 const server = http.createServer(async (req, res) => {

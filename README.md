@@ -47,7 +47,8 @@ This is how paid orders reach your admin page and stock goes down.
 
 ### 7. Before launch
 - Go to **/admin > Settings** and rewrite the **shipping and returns policies** so they match how you actually work. They start as example text.
-- Add your contact email and Instagram or TikTok handles.
+- Go to **/admin > Home Page** and check every line there too (the opening, checkout reasons and questions). It also starts as example text.
+- Add your contact email and Instagram or TikTok handles. The home page's "Show Us How You Wear It" section stays hidden until at least one is set.
 - Delete or replace the demo products, and add your real ones.
 - In Stripe, finish activating your account. Then swap `STRIPE_SECRET_KEY` for the **live** key (`sk_live_…`), create a live-mode webhook the same way as step 5, update `STRIPE_WEBHOOK_SECRET`, and redeploy.
 - Optional: add your own domain under **Settings > Domains**. If you do, update the Stripe webhook URL to match.
@@ -56,6 +57,7 @@ This is how paid orders reach your admin page and stock goes down.
 
 ## Running the shop day to day
 - **Add a product:** go to `/admin` and click **Add Product**. Photos are resized in your browser, so phone photos are fine. The first photo is the cover. For a one-off piece, use one size with stock 1.
+- **Edit the home page:** go to `/admin > Home Page` to change the headings and text, pick which products sit in the opening, and upload up to 3 photos for the strip under the checkout reasons. Prices, piece counts and shipping figures on the home page update by themselves from your products and Settings.
 - **Orders:** `/admin/orders` lists paid orders with the customer's shipping address. Click **Mark as Shipped** once it's sent. Stripe emails the customer a receipt if receipts are turned on (Stripe **Settings > Customer emails**).
 - **Stock:** stock goes down automatically when a payment succeeds. While someone is on the payment page, their items are held for 45 minutes, so the last piece can't sell twice.
 - **Shipping:** set the NZ flat rate and the free-shipping threshold in `/admin > Settings`. Checkout is set to ship to New Zealand only.
@@ -81,10 +83,11 @@ Then open http://localhost:3000. The admin password is `letmein`. Without keys, 
 ```
 api/index.js          Vercel Function entry (every page and API goes through here)
 lib/app.js            routes, checkout, Stripe webhook, admin actions
-lib/db.js             storage (products, images, orders, settings, stock holds)
+lib/db.js             storage (products, images, orders, settings, home page copy, stock holds)
 lib/stripe.js         Stripe API calls + webhook signature check
 lib/views/            page templates (store + admin)
 public/               CSS, browser JS, fonts, images
+DESIGN.md             the look (colours, type, spacing, imagery rules) for new pages
 dev/                  local server, Redis/Stripe stand-ins, end-to-end test
 ```
-Fonts: Shrikhand and Geist (SIL Open Font License, see `public/fonts`). Icons: Phosphor (MIT).
+Font: Host Grotesk (SIL Open Font License, see `public/fonts`). Icons: Phosphor (MIT).

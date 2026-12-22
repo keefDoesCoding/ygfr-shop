@@ -47,7 +47,7 @@ const stockOf = async (slug, size) => {
 
 await step("home renders seeded products", async () => {
   await page.goto(B);
-  assert.equal(await page.locator(".card").count(), 4);
+  assert.equal(await page.locator(".card").count(), 6);
   assert.match(await page.title(), /Your Girls Favourite Resellers/);
 });
 
@@ -178,6 +178,20 @@ await step("admin settings change shipping shown in shop", async () => {
   await page.goto(`${B}/help`);
   assert.match(await page.textContent("main"), /\$6\.50/);
   assert.match(await page.textContent("main"), /@ygfr\.nz/);
+});
+
+await step("admin edits home page copy and photo strip", async () => {
+  await page.goto(`${B}/admin/home`);
+  await page.fill("#heroTitle", "Tees, totes and prints, picked by us");
+  await page.click("[data-images-list] [data-remove-image]");
+  await page.setInputFiles("[data-file-input]", path.resolve("public/seed/tote-black.webp"));
+  await page.waitForFunction(() => /img_/.test(document.querySelector("[data-images-input]").value));
+  await page.click("[data-save]");
+  await page.waitForURL(/done=home/);
+  await page.goto(B);
+  assert.match(await page.textContent("h1"), /Tees, totes and prints/);
+  assert.equal(await page.locator('.strip img[src^="/img/img_"]').count(), 1);
+  assert.match(await page.textContent(".benefits"), /\$6\.50 shipping NZ-wide/);
 });
 
 await step("admin deletes a product via confirm dialog", async () => {
