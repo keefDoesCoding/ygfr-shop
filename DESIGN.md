@@ -40,7 +40,7 @@ A calm white shop window. The product photos carry the brand's pink and its shoo
 
 ## Imagery
 
-- Photos: real product shots on concrete. Square in grids, 4:3 in the strip. Hero: one large photo bleeding off the right edge, one small one level with the heading.
+- Photos: real product shots on concrete. Square in grids, 4:3 in the strip. Desktop hero: one large, top-aligned square photo contained in the right column and one small pick beside the heading. On phones the large photo runs edge-to-edge without corners.
 - Illustration: one-colour line drawings in accent ink, 1.6 stroke, drawn on a 64px grid, framed in a surface tile. The logo artwork appears framed on white in the closing panel.
 - Icons: Phosphor regular, one colour.
 
@@ -49,4 +49,7 @@ A calm white shop window. The product photos carry the brand's pink and its shoo
 - Real facts only. Figures (stock count, shipping, free-shipping threshold, 45-minute hold, prices) are computed from the catalogue and Settings, never typed into copy.
 - No invented reviews or claims. The testimonials slot is a social call-out that only shows when a handle or email is set.
 - Every home-page line is editable at `/admin > Home Page`; empty headings fall back to the default, empty optional lines are hidden.
-- Motion: short reveals and the FAQ open/close only. `prefers-reduced-motion` turns them off.
+- Motion is brief, one-shot, and uses the shared easing. The hero stages its title, main photo, supporting copy, small photo, and facts. Product photos wipe in as cards and the photo strip wipe-reveals left-to-right while scrolling.
+- Product cards and hero photos morph into the product gallery on navigation and back when cross-document view transitions are supported. The FAQ and product accordions expand in place; FAQ plus/minus and Add to Bag/Added to Bag states cross-fade with blur. The logo mark spins and cross-fades to the home icon while pressed.
+- Adding a piece first confirms on the button, then opens the dimmed, softly blurred bag drawer; the added line and photo pulse once. The count rings and scales on increases, and changed quantities pulse in place.
+- The product gallery uses an elastic edge pull for mouse dragging and horizontal trackpad input. Touch keeps native horizontal scrolling and edge behavior. `prefers-reduced-motion` skips entrances, morphs, and elastic movement and applies states immediately.
