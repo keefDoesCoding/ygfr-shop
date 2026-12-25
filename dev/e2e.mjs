@@ -139,6 +139,54 @@ await step("admin sees the paid order and can mark it shipped", async () => {
   assert.match(await page.textContent(".olist .status"), /Shipped/);
 });
 
+await step("admin manages custom categories and navigation", async () => {
+  await page.goto(`${B}/admin/categories`);
+  await page.fill("#new-category-label", "Limited Edition");
+  await page.click('form[action="/admin/categories/new"] button[type=submit]');
+  await page.waitForURL(/done=category-added/);
+  await page.goto(B);
+  assert.equal(await page.locator('.nav a[href="/shop?category=limited-edition"]').textContent(), "Limited Edition");
+  assert.equal(await page.locator('footer a[href="/shop?category=limited-edition"]').textContent(), "Limited Edition");
+
+  await page.goto(`${B}/admin/categories`);
+  await page.fill("#category-limited-edition", "Vintage Finds");
+  await page.locator('form[action="/admin/categories/limited-edition"] input[name=showInNav]').uncheck();
+  await page.click('form[action="/admin/categories/limited-edition"] button[type=submit]');
+  await page.waitForURL(/done=category-saved/);
+  await page.goto(B);
+  assert.equal(await page.locator('.nav a[href="/shop?category=limited-edition"]').count(), 0);
+  assert.equal(await page.locator('footer a[href="/shop?category=limited-edition"]').count(), 0);
+
+  await page.goto(`${B}/admin`);
+  const productHref = await page.locator('.plist__row:has-text("Logo Tee, White") .plist__title').getAttribute("href");
+  await page.goto(`${B}${productHref}`);
+  assert.equal(await page.locator('#category option[value="limited-edition"]').textContent(), "Vintage Finds");
+  await page.selectOption("#category", "limited-edition");
+  await page.click("[data-save]");
+  await page.waitForURL(/done=saved/);
+  await page.goto(`${B}/shop?category=limited-edition`);
+  assert.equal(await page.locator(".card").count(), 1);
+  assert.match(await page.textContent(".card"), /Logo Tee, White/);
+
+  const sessionCookie = (await ctx.cookies(B)).find((cookie) => cookie.name === "ygfr_admin");
+  const blockedDelete = await fetch(`${B}/admin/categories/limited-edition/delete`, {
+    method: "POST",
+    headers: { cookie: `ygfr_admin=${sessionCookie.value}`, origin: B },
+  });
+  assert.equal(blockedDelete.status, 409);
+
+  await page.goto(`${B}${productHref}`);
+  await page.selectOption("#category", "tees");
+  await page.click("[data-save]");
+  await page.waitForURL(/done=saved/);
+  await page.goto(`${B}/admin/categories`);
+  await page.click('[data-open-dialog="delete-category-limited-edition"]');
+  await page.click("#delete-category-limited-edition button[type=submit]");
+  await page.waitForURL(/done=category-deleted/);
+  await page.goto(B);
+  assert.equal(await page.locator('.nav a[href="/shop?category=limited-edition"]').count(), 0);
+});
+
 await step("admin adds a product with an uploaded photo", async () => {
   await page.goto(`${B}/admin/products/new`);
   await page.setInputFiles("[data-file-input]", path.resolve("public/seed/tote-black.webp"));

@@ -155,8 +155,9 @@ button, a, label, summary { touch-action: manipulation; }
 .brand__name { font-size: 18px; white-space: nowrap; }
 .icon { transition: opacity 0.18s var(--ease), filter 0.18s var(--ease), transform 0.18s var(--ease); }
 a:active .icon, button:active .icon { opacity: 0.55; filter: blur(2px); transform: scale(0.88); }
-.nav { display: flex; gap: 2px; justify-content: flex-end; }
-.nav__link { padding: 8px 14px; border-radius: var(--r-control); text-decoration: none; white-space: nowrap; color: var(--ink-2); transition: background-color 0.2s var(--ease), color 0.2s var(--ease); }
+.nav { display: flex; min-width: 0; gap: 2px; justify-content: flex-end; overflow-x: auto; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav__link { flex: none; padding: 8px 14px; border-radius: var(--r-control); text-decoration: none; white-space: nowrap; color: var(--ink-2); transition: background-color 0.2s var(--ease), color 0.2s var(--ease); }
 .nav__link:hover { background: var(--surface); color: var(--ink); }
 .nav__link[aria-current="page"] { color: var(--ink); background: var(--surface); }
 .nav__link--all { display: none; }
@@ -639,6 +640,9 @@ a.stat:hover { outline: 1.5px solid var(--ink); }
 .plist__main p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .plist__title { font-weight: 500; text-decoration: none; }
 .plist__title:hover { text-decoration: underline; }
+.category-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.category-item { min-width: 0; }
+.category-item .field-row { align-items: end; }
 @media (max-width: 700px) {
   .plist__row { grid-template-columns: 56px minmax(0, 1fr) auto; }
   .plist__row img { width: 56px; height: 56px; }

@@ -49,6 +49,7 @@ A calm white shop window. The product photos carry the brand's pink and its shoo
 - Real facts only. Figures (stock count, shipping, free-shipping threshold, 45-minute hold, prices) are computed from the catalogue and Settings, never typed into copy.
 - No invented reviews or claims. The testimonials slot is a social call-out that only shows when a handle or email is set.
 - Every home-page line is editable at `/admin > Home Page`; empty headings fall back to the default, empty optional lines are hidden.
+- Product categories are managed at `/admin > Categories`. Owners can add, rename, and remove unused categories, choose which appear in the header/footer navigation, and assign products to custom categories. Category URLs stay stable when names change.
 - Motion is brief, one-shot, and uses the shared easing. The hero stages its title, main photo, supporting copy, small photo, and facts. Product photos wipe in as cards and the photo strip wipe-reveals left-to-right while scrolling.
 - Product cards and hero photos morph into the product gallery on navigation and back when cross-document view transitions are supported. The FAQ and product accordions expand in place; FAQ plus/minus and Add to Bag/Added to Bag states cross-fade with blur. The logo mark spins and cross-fades to the home icon while pressed.
 - Adding a piece first confirms on the button, then opens the dimmed, softly blurred bag drawer; the added line and photo pulse once. The count rings and scales on increases, and changed quantities pulse in place.
